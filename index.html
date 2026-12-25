@@ -121,70 +121,38 @@
   #vclose svg{stroke:#fff;fill:none}
   #gl.pick{cursor:pointer}
 
-  /* ---------- neon love music player ---------- */
-  .love-player{
-    position:fixed;z-index:29;top:max(56px,calc(env(safe-area-inset-top) + 48px));
-    left:14px;right:14px;margin:auto;width:min(620px,calc(100% - 44px));
-    min-height:70px;padding:8px 11px 7px;display:grid;
-    grid-template-columns:44px minmax(70px,1fr) 38px auto;
-    grid-template-rows:1fr 4px;column-gap:10px;row-gap:6px;align-items:center;
-    color:#ffeaff;border:1px solid rgba(255,151,239,.72);border-radius:23px;
-    background:linear-gradient(110deg,rgba(17,5,28,.88),rgba(29,9,39,.76),rgba(9,5,22,.88));
-    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-    box-shadow:0 0 9px rgba(255,75,218,.75),0 0 24px rgba(202,65,255,.36),
-      inset 0 0 16px rgba(255,111,225,.12),inset 0 1px 0 rgba(255,255,255,.24);
-    opacity:0;visibility:hidden;transform:translateY(-9px) scale(.985);
-    transition:opacity .7s ease,transform .7s ease,visibility .7s;
-    pointer-events:none;overflow:visible
+  /* Neon birthday music player */
+  #neonPlayer{opacity:0;pointer-events:none;transition:opacity .8s ease;position:fixed;z-index:35;top:calc(env(safe-area-inset-top,0px) + 58px);left:50%;transform:translateX(-50%);width:min(calc(100vw - 28px),760px);padding:10px 14px 9px;border:1px solid rgba(255,150,239,.78);border-radius:24px;color:#ffeaff;background:linear-gradient(110deg,rgba(18,7,28,.88),rgba(8,5,18,.78));box-shadow:0 0 9px rgba(255,65,218,.55),0 0 25px rgba(190,65,255,.34),inset 0 0 18px rgba(255,110,225,.10);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:grid;grid-template-columns:52px minmax(75px,1fr) auto auto;align-items:center;gap:11px;isolation:isolate;overflow:hidden}
+  #neonPlayer.on{opacity:1;pointer-events:auto}\n  #neonPlayer:before{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 12%,rgba(255,175,250,.18) 48%,transparent 76%);transform:translateX(-100%);animation:playerShine 7s ease-in-out infinite;z-index:-1}
+  @keyframes playerShine{55%,100%{transform:translateX(100%)}}
+  #npCover{width:52px;height:52px;border-radius:12px;border:1px solid rgba(255,160,245,.8);display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#f77bd7 0,#8b3ba9 35%,#170c29 76%);box-shadow:0 0 16px rgba(255,83,222,.4)}
+  #npCover svg{width:34px;height:34px;filter:drop-shadow(0 0 7px #ff83e5)}
+  #npMeta{min-width:0;display:flex;flex-direction:column;gap:4px}
+  #npTitle{font:600 14px/1.1 ui-monospace,Menlo,Consolas,monospace;color:#ff9bea;text-shadow:0 0 10px #e84bd0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #npArtist{font:12px/1.1 ui-monospace,Menlo,Consolas,monospace;color:rgba(255,235,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #npControls{display:flex;align-items:center;gap:8px}
+  .npBtn{border:0;background:transparent;color:#f58be9;padding:5px;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 0 6px rgba(255,74,220,.55));-webkit-tap-highlight-color:transparent}
+  .npBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #npPlay{width:42px;height:42px;border:2px solid #ef75e5;border-radius:50%;box-shadow:0 0 12px #db4bcf,inset 0 0 10px rgba(255,100,230,.18)}
+  #npPlay svg{width:19px;height:19px}
+  #npRight{display:flex;flex-direction:column;gap:7px;align-items:flex-end;min-width:112px}
+  #npTime{font:11px ui-monospace,Menlo,Consolas,monospace;color:#f4c6f0;white-space:nowrap}
+  #npVolume{display:flex;align-items:center;gap:6px;width:112px}
+  #npVolume svg{width:16px;height:16px;fill:none;stroke:#e8b7e7;stroke-width:1.8}
+  #npVol{width:82px;accent-color:#ed73df;height:4px}
+  #npSeek{grid-column:1/-1;width:100%;height:4px;margin:0;accent-color:#ed73df;cursor:pointer;filter:drop-shadow(0 0 4px #f05adf)}
+  #neonPlayer input{touch-action:pan-y}
+  @media(max-width:520px){
+    #neonPlayer{top:calc(env(safe-area-inset-top,0px) + 58px);padding:9px 10px 8px;border-radius:21px;grid-template-columns:43px minmax(55px,1fr) auto;gap:8px}
+    #npCover{width:43px;height:43px;border-radius:10px}#npCover svg{width:29px;height:29px}
+    #npTitle{font-size:12px}#npArtist{font-size:10px}
+    #npControls{gap:3px}#npControls .npBtn:first-child{display:none}
+    #npPlay{width:38px;height:38px}
+    #npRight{grid-column:2/4;grid-row:2;flex-direction:row;align-items:center;justify-content:space-between;min-width:0;width:100%;gap:8px}
+    #npTime{font-size:10px}#npVolume{width:90px;gap:4px}#npVol{width:64px}
+    #npSeek{grid-column:1/-1;grid-row:3;margin-top:1px}
   }
-  .love-player.on{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
-  .love-player:before{content:"";position:absolute;inset:-3px;border-radius:inherit;z-index:-1;
-    background:linear-gradient(100deg,rgba(255,75,214,.26),rgba(135,72,255,.18),rgba(255,115,222,.26));
-    filter:blur(13px);animation:playerGlow 3.8s ease-in-out infinite alternate}
-  @keyframes playerGlow{from{opacity:.45;filter:blur(10px)}to{opacity:1;filter:blur(18px)}}
-  .lp-cover{grid-column:1;grid-row:1;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
-    border:1px solid rgba(255,170,244,.7);background:
-    radial-gradient(circle at 50% 45%,rgba(255,104,221,.45),transparent 48%),
-    linear-gradient(145deg,#321047,#10091f 70%);
-    box-shadow:0 0 13px rgba(255,92,223,.4);overflow:hidden}
-  .lp-cover svg{width:29px;height:29px;filter:drop-shadow(0 0 7px #ff64db)}
-  .lp-meta{grid-column:2;grid-row:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-  .lp-title{font:700 13px/1.2 Georgia,serif;color:#ffd6f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    text-shadow:0 0 12px rgba(255,90,226,.7)}
-  .lp-sub{font:11px/1.2 ui-monospace,monospace;color:rgba(255,225,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lp-play{grid-column:3;grid-row:1;width:37px;height:37px;border-radius:50%;display:grid;place-items:center;
-    border:1.5px solid #ff8be9;color:#ffe5ff;background:rgba(169,47,183,.2);padding:0;cursor:pointer;
-    box-shadow:0 0 9px rgba(255,75,220,.7),inset 0 0 10px rgba(255,120,230,.16);
-    transition:transform .2s,background .2s,box-shadow .2s}
-  .lp-play:active{transform:scale(.93)}
-  .lp-play svg{width:19px;height:19px;fill:currentColor;stroke:none}
-  .lp-time{grid-column:4;grid-row:1;min-width:68px;text-align:right;font:10px ui-monospace,monospace;color:#f5c9f2;
-    text-shadow:0 0 9px rgba(255,93,224,.6);font-variant-numeric:tabular-nums}
-  .lp-progress{grid-column:1/-1;grid-row:2;width:100%;height:4px;border:0;border-radius:99px;appearance:none;
-    -webkit-appearance:none;outline:none;cursor:pointer;background:linear-gradient(90deg,#fa55d8 0%,#fa55d8 0%,rgba(255,255,255,.16) 0%)}
-  .lp-progress::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;
-    background:#ffb5f2;border:1px solid white;box-shadow:0 0 8px #ff4cdb,0 0 15px #e65aff}
-  .lp-progress::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#ffb5f2;border:1px solid white;box-shadow:0 0 8px #ff4cdb}
-  .lp-volume{display:none}
-  .lp-error{position:absolute;left:12px;right:12px;top:calc(100% + 7px);padding:6px 10px;border-radius:10px;
-    background:rgba(20,5,27,.92);border:1px solid rgba(255,130,225,.4);color:#ffd7f5;
-    font:10px ui-monospace,monospace;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
-  .love-player.error .lp-error{opacity:1}
-  @media(min-width:560px){
-    .love-player{grid-template-columns:46px minmax(100px,1fr) 40px 70px 105px;column-gap:10px}
-    .lp-cover{width:46px;height:46px}
-    .lp-volume{grid-column:5;grid-row:1;display:flex;align-items:center;gap:8px;color:#f3c9f4}
-    .lp-volume svg{width:16px;height:16px;fill:currentColor;stroke:none;flex:none}
-    .lp-volume input{width:76px;accent-color:#ef69dc}
-    .lp-progress{grid-column:1/-1}
-  }
-  @media(max-width:380px){
-    .love-player{left:10px;right:10px;width:calc(100% - 20px);padding:9px 10px;column-gap:9px}
-    .lp-cover{width:45px;height:45px}
-    .lp-title{font-size:12px}.lp-sub{font-size:10px}
-    .lp-play{width:39px;height:39px}.lp-time{min-width:66px;font-size:10px}
-  }
-  @media(prefers-reduced-motion:reduce){.love-player:before{animation:none}}
+  @media(max-width:350px){#npVolume{width:72px}#npVol{width:48px}#npArtist{max-width:130px}}
 
 </style>
 </head>
@@ -270,27 +238,17 @@
 </button>
 
 
-<div class="love-player" id="lovePlayer" aria-label="Музыкальный плеер">
-  <div class="lp-cover" aria-hidden="true">
-    <svg viewBox="0 0 40 40"><path d="M20 34S4 24 4 13.5C4 5 15 3 20 12c5-9 16-7 16 1.5C36 24 20 34 20 34Z" fill="#ff69d5" stroke="#ffd4f5" stroke-width="1.5"/></svg>
+<div id="neonPlayer" role="group" aria-label="Музыкальный плеер">
+  <div id="npCover" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 40S5 28 5 16.8C5 6 19 3 24 14c5-11 19-8 19 2.8C43 28 24 40 24 40Z" fill="#ff8bdc" stroke="#ffe0fa" stroke-width="1.8"/></svg></div>
+  <div id="npMeta"><div id="npTitle">Ты самая красивая <3</div></div>
+  <div id="npControls">
+    <button class="npBtn" id="npRestart" type="button" aria-label="С начала"><svg viewBox="0 0 24 24"><path d="M5 5v14l11-7zM19 5v14"/></svg></button>
+    <button class="npBtn" id="npPlay" type="button" aria-label="Воспроизвести"><svg id="npPlayIcon" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></svg></button>
+    <button class="npBtn" id="npReplay" type="button" aria-label="Повторить трек"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3"/></svg></button>
   </div>
-  <div class="lp-meta">
-    <div class="lp-title" id="lpTitle">Любимая песня ♡</div>
-    <div class="lp-sub" id="lpArtist">Только для тебя</div>
-  </div>
-  <button class="lp-play" id="lpPlay" type="button" aria-label="Воспроизвести">
-    <svg id="lpPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-  </button>
-  <div class="lp-time"><span id="lpCurrent">0:00</span> / <span id="lpDuration">0:00</span></div>
-  <label class="lp-volume" aria-label="Громкость">
-    <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a3.5 3.5 0 0 0-2-3.16v6.32a3.5 3.5 0 0 0 2-3.16zm-2-8.5v2.06a7 7 0 0 1 0 12.88v2.06a9 9 0 0 0 0-17z"/></svg>
-    <input id="lpVolume" type="range" min="0" max="1" step=".01" value=".8">
-  </label>
-  <input class="lp-progress" id="lpProgress" type="range" min="0" max="1000" value="0" aria-label="Позиция трека">
-  <div class="lp-error">Не удалось загрузить трек. Проверь подключение к интернету.</div>
-  <audio id="lpAudio" preload="metadata" playsinline>
-    <source src="/music/futile-devices.m4a" type="audio/mp4">
-  </audio>
+  <div id="npRight"><div id="npTime">0:00 / 2:12</div><div id="npVolume"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg><input id="npVol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Громкость"></div></div>
+  <input id="npSeek" type="range" min="0" max="1000" value="0" aria-label="Позиция трека">
+  <audio id="npAudio" preload="metadata" playsinline src="music/ty-samaya-krasivaya.m4a"></audio>
 </div>
 
 <div id="hint">Toca un conejito ♥ · Arrastra para girar</div>
@@ -308,7 +266,7 @@
    НАСТРОЙКИ / CONFIG — правь тут
    ===================================================================== */
 const CONFIG = {
-  title:    "My Love Gallery",
+  title:    "Galaxy Gallery",
   subtitle: "my eternal love",
   button:   "INICIAR",
 
@@ -318,7 +276,7 @@ const CONFIG = {
 
   // Карточки: открываются по клику на зайчика. img — фото, text — подпись, sub — маленькая строка, pos — какую часть фото показывать
   cards: [
-    {img:"photos/1.jpg", pos:"50% 35%", text:"DreamKeeperc", sub:"0:18"},
+    {img:"photos/1.jpg", pos:"50% 35%", text:"18.12.2026", sub:"21:17"},
     {img:"photos/2.jpg", pos:"50% 40%", text:"Сколько бы девушек я ни увидел, для меня ты всегда будешь самой красивой."},
     {img:"photos/3.jpg", pos:"68% 50%", text:"Ты настолько красивая, что сияешь ярче солнца в моих глазах."},
     {img:"photos/4.jpg", pos:"50% 40%", text:"Даже в самые серые и грустные дни я никогда не перестану тебя любить."},
@@ -763,62 +721,6 @@ $("#fsBtn").addEventListener("click",()=>{
   else{(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el);}
 });
 
-
-/* ---------- single-track neon player ---------- */
-(()=>{
-  const player=document.getElementById("lovePlayer");
-  const audio=document.getElementById("lpAudio");
-  const play=document.getElementById("lpPlay");
-  const playIcon=document.getElementById("lpPlayIcon");
-  const progress=document.getElementById("lpProgress");
-  const current=document.getElementById("lpCurrent");
-  const duration=document.getElementById("lpDuration");
-  const volume=document.getElementById("lpVolume");
-  if(!player||!audio)return;
-  const fmt=s=>{
-    if(!Number.isFinite(s))return "0:00";
-    const m=Math.floor(s/60),sec=Math.floor(s%60);
-    return m+":"+String(sec).padStart(2,"0");
-  };
-  const setPlaying=on=>{
-    playIcon.innerHTML=on
-      ?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>'
-      :'<path d="M8 5v14l11-7z"/>';
-    play.setAttribute("aria-label",on?"Пауза":"Воспроизвести");
-  };
-  play.addEventListener("click",async()=>{
-    player.classList.remove("error");
-    if(audio.paused){
-      try{await audio.play();setPlaying(true);}
-      catch(e){player.classList.add("error");setPlaying(false);}
-    }else{audio.pause();setPlaying(false);}
-  });
-  audio.addEventListener("play",()=>setPlaying(true));
-  audio.addEventListener("pause",()=>setPlaying(false));
-  audio.addEventListener("loadedmetadata",()=>{duration.textContent=fmt(audio.duration);});
-  audio.addEventListener("timeupdate",()=>{
-    current.textContent=fmt(audio.currentTime);
-    if(Number.isFinite(audio.duration)&&audio.duration>0){
-      const pct=audio.currentTime/audio.duration*1000;
-      progress.value=String(pct);
-      progress.style.background=`linear-gradient(90deg,#fa55d8 0%,#fa55d8 ${pct/10}%,rgba(255,255,255,.16) ${pct/10}%)`;
-    }
-  });
-  audio.addEventListener("ended",()=>{setPlaying(false);progress.value="0";});
-  audio.addEventListener("error",()=>{if(player.classList.contains("on"))player.classList.add("error");});
-  progress.addEventListener("input",()=>{
-    if(Number.isFinite(audio.duration)&&audio.duration>0){
-      audio.currentTime=(Number(progress.value)/1000)*audio.duration;
-    }
-  });
-  volume.addEventListener("input",()=>{audio.volume=Number(volume.value);});
-  audio.volume=.8;
-  // Reveal together with the existing post-intro controls.
-  const go=document.getElementById("go");
-  if(go)go.addEventListener("click",()=>setTimeout(()=>player.classList.add("on"),3200),{once:true});
-})();
-
-
 /* =====================================================================
    Старт
    ===================================================================== */
@@ -832,7 +734,7 @@ $("#go").addEventListener("click",()=>{
   setTimeout(()=>{canvas.classList.add("on");},1500);
   setTimeout(()=>{fx.style.opacity=0;},2300);
   setTimeout(()=>{cam.intro=0;},1300);
-  setTimeout(()=>{$("#musicBtn").classList.add("on");$("#hint").classList.add("on");},3200);
+  setTimeout(()=>{$("#musicBtn").classList.add("on");$("#neonPlayer").classList.add("on");$("#hint").classList.add("on");},3200);
   setTimeout(()=>{$("#hint").classList.remove("on");},9500);
   setTimeout(()=>{warpT0=-1;fctx.clearRect(0,0,W,H);shootOn=true;fx.style.opacity=1;},3600);
 });
@@ -1025,5 +927,27 @@ if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{
 resize();
 requestAnimationFrame(frame);
 </script>
+
+<script>
+(()=> {
+ const audio=document.getElementById("npAudio"),play=document.getElementById("npPlay"),icon=document.getElementById("npPlayIcon");
+ const seek=document.getElementById("npSeek"),vol=document.getElementById("npVol"),time=document.getElementById("npTime"),player=document.getElementById("neonPlayer");
+ if(!audio||!play)return;
+ const fmt=s=>{if(!Number.isFinite(s))return "0:00";return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+ const setPlaying=on=>{icon.innerHTML=on?'<path d="M7 5h4v14H7zM15 5h4v14h-4z" fill="currentColor" stroke="none"/>':'<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>';play.setAttribute("aria-label",on?"Пауза":"Воспроизвести");player.classList.toggle("playing",on)};
+ play.addEventListener("click",async()=>{if(audio.paused){try{await audio.play();setPlaying(true)}catch(e){setPlaying(false)}}else{audio.pause();setPlaying(false)}});
+ const restart=()=>{audio.currentTime=0;audio.play().then(()=>setPlaying(true)).catch(()=>{})};
+ document.getElementById("npRestart").addEventListener("click",restart);
+ document.getElementById("npReplay").addEventListener("click",restart);
+ audio.addEventListener("play",()=>setPlaying(true));audio.addEventListener("pause",()=>setPlaying(false));
+ audio.addEventListener("ended",()=>{setPlaying(false);audio.currentTime=0});
+ audio.addEventListener("loadedmetadata",()=>{time.textContent=fmt(0)+" / "+fmt(audio.duration)});
+ audio.addEventListener("timeupdate",()=>{if(!audio.duration)return;if(!seek.matches(":active"))seek.value=String(Math.round(audio.currentTime/audio.duration*1000));time.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)});
+ seek.addEventListener("input",()=>{if(audio.duration)audio.currentTime=Number(seek.value)/1000*audio.duration});
+ vol.addEventListener("input",()=>audio.volume=Number(vol.value));audio.volume=Number(vol.value);
+ audio.addEventListener("error",()=>{document.getElementById("npArtist").textContent="Не удалось загрузить трек"});
+})();
+</script>
+
 </body>
 </html>
